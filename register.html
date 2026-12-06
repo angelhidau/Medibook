@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration – MediBook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+                <span>Medi<em>Book</em></span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="booking.html">Book Slot</a></li>
+            </ul>
+
+            <div class="nav-actions" id="navAuthActions">
+                <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="auth-card" style="max-width: 520px;">
+            <div class="auth-header">
+                <span class="section-badge"><i class="fa-solid fa-user-plus"></i> Patient Onboarding</span>
+                <h1>Create Your MediBook Account</h1>
+                <p>Register once to book doctor slots and view your medical visit history</p>
+            </div>
+
+            <div id="authAlert" class="alert" role="alert"></div>
+
+            <form id="registerForm" novalidate>
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" id="regFullName" class="form-control" placeholder="e.g., Joseph Mathew" required>
+                </div>
+
+                <div class="grid-2" style="gap: 0.9rem;">
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Phone Number</label>
+                        <input type="tel" id="regPhone" class="form-control" placeholder="+91 98765 43210" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="regGender">Gender</label>
+                    <select id="regGender" class="form-control">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="grid-2" style="gap: 0.9rem;">
+                    <div class="form-group">
+                        <label for="regPassword">Password (min 6 chars)</label>
+                        <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" class="form-control" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;">
+                    Create Patient Account
+                </button>
+            </form>
+
+            <p style="text-align:center; margin-top:1.25rem; font-size:0.9rem; color:var(--text-muted);">
+                Already registered? <a href="login.html" style="color:var(--primary); font-weight:700;">Sign in here</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

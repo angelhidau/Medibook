@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – MediBook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+                <span>Medi<em>Book</em></span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="booking.html">Book Slot</a></li>
+            </ul>
+
+            <div class="nav-actions" id="navAuthActions">
+                <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="section-badge"><i class="fa-solid fa-shield-heart"></i> Secure Portal</span>
+                <h1>Welcome Back</h1>
+                <p>Sign in to your Patient, Doctor, or Admin MediBook account</p>
+            </div>
+
+            <div id="authAlert" class="alert" role="alert"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <div class="input-group">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-lg" style="width:100%;">
+                    Sign In
+                </button>
+            </form>
+
+            <p style="text-align:center; margin-top:1.25rem; font-size:0.9rem; color:var(--text-muted);">
+                New patient? <a href="register.html" style="color:var(--primary); font-weight:700;">Create an account</a>
+            </p>
+
+            <!-- Instant Role Preview Buttons (hidden automatically once Supabase is configured) -->
+            <div class="demo-accounts-box" id="demoAccountsBox">
+                <h4><i class="fa-solid fa-bolt"></i> Quick Preview Login (Local Demo Mode)</h4>
+                <p>Test any role instantly before connecting Supabase:</p>
+                <div class="demo-login-btns">
+                    <button type="button" class="btn btn-outline btn-sm" data-demo-role="patient">Patient Demo</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-demo-role="doctor">Doctor Demo</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-demo-role="admin">Admin Demo</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
